@@ -126,7 +126,6 @@ class WorkIntegrationTest {
                 }""";
 
             mockMvc.perform(post("/works/register")
-                            .with(csrf())
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(request))
                     .andExpect(status().isCreated())
@@ -140,7 +139,6 @@ class WorkIntegrationTest {
         @DisplayName("Should return bad request when request body is empty")
         void shouldReturnBadRequestWhenRequestBodyIsEmpty() throws Exception {
             mockMvc.perform(post("/works/register")
-                            .with(csrf())
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(""))
                     .andExpect(status().isBadRequest())
@@ -159,7 +157,6 @@ class WorkIntegrationTest {
                 """;
 
             mockMvc.perform(post("/works/register")
-                            .with(csrf())
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(malformedRequest))
                     .andExpect(status().isBadRequest())
@@ -174,7 +171,6 @@ class WorkIntegrationTest {
         @DisplayName("Should return bad request when a required field is missing")
         void shouldReturnBadRequestWhenFieldIsMissing(String requestBody, String missingField) throws Exception {
             mockMvc.perform(post("/works/register")
-                            .with(csrf())
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(requestBody))
                     .andExpect(status().isBadRequest())
@@ -259,7 +255,6 @@ class WorkIntegrationTest {
                 }""";
 
             mockMvc.perform(put("/works/update")
-                            .with(csrf())
                             .contentType(MediaType.APPLICATION_JSON)
                             .param("title", "TESTE INTEGRAT")
                             .content(request))
@@ -275,7 +270,6 @@ class WorkIntegrationTest {
         @Sql("/sql/works-active.sql")
         void shouldReturnBadRequestWhenRequestBodyIsEmpty() throws Exception {
             mockMvc.perform(put("/works/update")
-                            .with(csrf())
                             .contentType(MediaType.APPLICATION_JSON)
                             .param("title", "TESTE INTEGRAT")
                             .content(""))
@@ -295,7 +289,6 @@ class WorkIntegrationTest {
                 }""";
 
             mockMvc.perform(put("/works/update")
-                            .with(csrf())
                             .contentType(MediaType.APPLICATION_JSON)
                             .param("title", "TESTE INTEGRAT")
                             .content(malformedRequest))
@@ -316,7 +309,6 @@ class WorkIntegrationTest {
         @Sql("/sql/works-active.sql")
         void shouldDeactivateWorkSuccessfully() throws Exception {
             mockMvc.perform(delete("/works/deactivate")
-                            .with(csrf())
                             .param("rank", "9999999"))
                     .andExpect(status().isOk())
                     .andExpect(jsonPath("$.status").value(200))
@@ -327,8 +319,7 @@ class WorkIntegrationTest {
         @Test
         @DisplayName("Should return bad request when rank parameter is missing")
         void shouldReturnBadRequestWhenRankIsMissing() throws Exception {
-            mockMvc.perform(delete("/works/deactivate")
-                    .with(csrf()))
+            mockMvc.perform(delete("/works/deactivate"))
                     .andExpect(status().isBadRequest())
                     .andExpect(jsonPath("$.status").value(400))
                     .andExpect(jsonPath("$.message")
@@ -346,7 +337,6 @@ class WorkIntegrationTest {
         @Sql("/sql/works-inactive.sql")
         void shouldActivateWorkSuccessfully() throws Exception {
             mockMvc.perform(put("/works/activate")
-                            .with(csrf())
                             .param("rank", "9999999"))
                     .andExpect(status().isOk())
                     .andExpect(jsonPath("$.status").value(200))
@@ -357,8 +347,7 @@ class WorkIntegrationTest {
         @Test
         @DisplayName("Should return bad request when rank parameter is missing")
         void shouldReturnBadRequestWhenRankIsMissing() throws Exception {
-            mockMvc.perform(put("/works/activate")
-                            .with(csrf()))
+            mockMvc.perform(put("/works/activate"))
                     .andExpect(status().isBadRequest())
                     .andExpect(jsonPath("$.status").value(400))
                     .andExpect(jsonPath("$.message")
