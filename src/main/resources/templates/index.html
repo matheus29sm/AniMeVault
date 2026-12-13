@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AnimeVault - API Links</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: #f5f5f5;
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h1 {
+            color: #00bcd4;
+        }
+        h2 {
+            color: #b0bec5;
+            font-size: 1.1rem;
+            margin-top: 32px;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            margin: 20px 0;
+        }
+        a {
+            text-decoration: none;
+            color: #ffffff;
+            background-color: #333333;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        a:hover {
+            background-color: #00bcd4;
+            color: #121212;
+        }
+        .method {
+            display: inline-block;
+            min-width: 60px;
+            text-align: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: #121212;
+            background-color: #00bcd4;
+            border-radius: 4px;
+            padding: 2px 6px;
+            margin-right: 8px;
+        }
+        .note {
+            color: #b0bec5;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+<h1>AnimeVault API</h1>
+
+<h2>Documentation</h2>
+<ul>
+    <li><a href="/swagger-ui/index.html" target="_blank">
+        Swagger UI - documentation and testing for all endpoints</a></li>
+</ul>
+
+<h2>Queries (GET)</h2>
+<p class="note">If the search opens a blank page, no works match the filter (204 response, no content).</p>
+<ul>
+    <li> <span class="method">GET</span> <a href="/works/search?isActive=true" target="_blank">
+        /works/search?isActive=true - Searches active works</a></li>
+    <li> <span class="method">GET</span> <a href="/works/search?isActive=false" target="_blank">
+        /works/search?isActive=false - Searches inactive works</a></li>
+</ul>
+
+<h2>Write operations (use Swagger or Postman)</h2>
+<p class="note">These endpoints can't be opened from a link because they require a request body.</p>
+<ul>
+    <li> <span class="method">POST</span> <a href="/works/register">
+        /works/register - Registers a work</a></li>
+    <li> <span class="method">PUT</span> <a href="/works/update">
+        /works/update - Updates a work</a></li>
+    <li> <span class="method">PATCH</span><a href="/works/deactivate">
+    /works/deactivate - Deactivates a work</a></li>
+    <li> <span class="method">PATCH</span><a href="/works/activate">
+        /works/activate - Activates a work</a></li>
+</ul>
+</body>
+</html>
